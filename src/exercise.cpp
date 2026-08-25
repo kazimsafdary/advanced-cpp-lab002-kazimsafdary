@@ -4,53 +4,117 @@
 #include <string>
 
 // Exercise 1: sum all values from 1 to 100
-int sum_1_to_100() {
+int sum_1_to_100()
+ {
     int sum = 0;
+
+    for(int i =0; i<=100;i++)
+    {
+        sum += i;
+    }
 
     return sum;
 }
 
 // Exercise 2: factorial of n
-int factorial(int n) {
+int factorial(int n) 
+{
     // TODO: Add the code to compute factorial.
     int result = 1;
+    int holder = 1;
+    int holder2= 1;
+
+    for(int i = 0; i<=n; i++)
+    {
+        holder2=holder;
+        holder *= (n-i);
+        result=holder2; 
+    }
 
     return result;
 }
 
 // Exercise 3: check if a number is even
-bool is_even(int value) {
+bool is_even(int value)
+ {
     // TODO: Add code to return true if value is even.
+       
+    if((value%2)==0)
+    {
+        return 1;
+    }
+    
+    return 0;   
 
-    return 0;
 }
 
 // Exercise 4: maximum value in an array
-int max_value(const int arr[], int size) {
+int max_value(const int arr[], int size) 
+{
+    int maxvalue=arr[0];
+    
     // TODO: Add code to find the maximum value.
+    for(int i=1; i<size; i++)
+    {
+     
+        if(arr[i]>=maxvalue){
+            maxvalue = arr[i];
+        }
+        
+    }
 
-    return 1;
+    return maxvalue;
 }
 
 // Exercise 5: minimum value in an array
 int min_value(const int arr[], int size) {
-    // TODO: Add code to find the minimum value.
+    int maxvalue=arr[0];
+    
+    // TODO: Add code to find the maximum value.
+    for(int i=1; i<size; i++)
+    {
+     
+        if(arr[i]<=maxvalue){
+            maxvalue = arr[i];
+        }
+        
+    }
 
-    return 0;
+    return maxvalue;
 }
 
 // Exercise 6: average of array values
 double average_of_array(const int arr[], int size) {
     // TODO: Add code to compute the average.
+    
+    float average = 0;
+    int sum = 0;
+    
+    for(int i = 0; i<size; i++)
+    {
+    sum += arr[i];
+    }
 
-    return 1.0;
+    average = sum/static_cast<float>(size);
+
+    return average;
+
 }
 
 // Exercise 7: sum of digits in an integer
 int sum_of_digits(int n) {
     // TODO: Add code to add all digits in n.
+    int sum = 0;
+    std::string numberAlpha = std::to_string(std::abs(n));
+    
+    for(char c : numberAlpha) 
+    {
+        int digit = c - '0';
+        
+        sum+=digit;
+    }    
 
-    return 1;
+    return sum;
 }
 
 // Exercise 8: reverse a string
