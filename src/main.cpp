@@ -47,5 +47,6 @@ int main() {
     // TODO: Add code for Exercise 12: fibonacci.
     std::cout << "Exercise 12: fibonacci(7) = " << fibonacci(7) << "\n";
 
+
     return 0;
 }

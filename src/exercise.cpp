@@ -120,7 +120,10 @@ int sum_of_digits(int n) {
 // Exercise 8: reverse a string
 std::string reverse_string(const std::string& text) {
 
-    return "reverse";
+ std::string reversed = text;
+    std::reverse(reversed.begin(),reversed.end());
+
+    return reversed;
 }
 
 // Exercise 9: count vowels in a string
