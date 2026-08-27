@@ -129,27 +129,63 @@ std::string reverse_string(const std::string& text) {
 // Exercise 9: count vowels in a string
 int count_vowels(const std::string& text) {
     // TODO: Add code to count vowels.
+    int count = 0;
+    std::string text2 = text;
+    
+    count += std::count(text2.begin(), text2.end(), 'a');
+    count += std::count(text2.begin(), text2.end(), 'e');   
+    count += std::count(text2.begin(), text2.end(), 'i');
+    count += std::count(text2.begin(), text2.end(), 'o');
+    count += std::count(text2.begin(), text2.end(), 'u');
 
-    return 1;
+    return count;
 }
 
 // Exercise 10: determine whether a number is prime
 bool is_prime(int n) {
-    // Add code
-
-    return true;
+    if(n<=1)
+    {
+        return 0;
+    }
+    
+    for (int i = 2; i* i <=n; i++)
+    {
+        
+        if(n%i == 0)
+        {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 // Exercise 11: power function
 int power(int base, int exponent) {
     // TODO: Add code to compute base^exponent.
+    int answer=1; 
+    
+    for (int i= 1; i<=exponent; i++)
+    {
+        answer = base*answer;
+    }
+    
 
-    return 1;
+    return answer;
 }
 
 // Exercise 12: nth Fibonacci number
 int fibonacci(int n) {
-    // TODO: Add code to compute the nth Fibonacci number.
+    if (n <= 0) return 0;
+    if (n == 1) return 1;
 
-    return 1;
+    long long prev2 = 0; // F(0)
+    long long prev1 = 1; // F(1)
+    long long current = 0;
+
+    for (int i = 2; i <= n; ++i) {
+        current = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = current;
+    }
+    return current;
 }
